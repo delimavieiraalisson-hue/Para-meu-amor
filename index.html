@@ -1,1 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Um presente para você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* cores */
+  :root{
+    --vinho:#6d1f37;
+    --rosa:#d9728f;
+    --rosa-claro:#f6cdd6;
+    --creme:#fff7ef;
+    --texto:#4a2430;
+    --mao:'Dancing Script', cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Nunito', system-ui, sans-serif;
+    background:linear-gradient(170deg,var(--creme),#fde6e9 55%,var(--creme));
+    background-attachment:fixed;
+    color:var(--texto);
+    line-height:1.65;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body.fechado{overflow:hidden}
+  h1,h2{font-family:var(--mao);color:var(--vinho);font-weight:700;line-height:1.2}
+  h2{font-size:2.3rem;text-align:center;margin-bottom:28px}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  button:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
 
+  /* ===== "eu te amo" flutuando no fundo ===== */
+  #fundo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;user-select:none}
+  #fundo span{
+    position:absolute;white-space:nowrap;font-family:var(--mao);color:var(--vinho);
+    animation:flutuar ease-in-out infinite alternate;
+  }
+  @keyframes flutuar{
+    from{transform:translate(0,0) rotate(var(--giro))}
+    to{transform:translate(var(--dx),-45px) rotate(var(--giro))}
+  }
+
+  /* ===== Tela de abertura ===== */
+  #abertura{
+    position:relative;z-index:2;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:30px;padding:24px;text-align:center;
+  }
+  #abertura h1{font-size:2.6rem}
+  .coracao-grande{font-size:6rem;color:var(--rosa);line-height:1;animation:pulsar 1.8s ease-in-out infinite}
+  @keyframes pulsar{50%{transform:scale(1.1)}}
+  .botao{
+    background:var(--vinho);color:var(--creme);font-weight:700;font-size:1.05rem;
+    padding:15px 34px;border-radius:50px;box-shadow:0 8px 22px rgba(109,31,55,.28);
+    transition:transform .2s;
+  }
+  .botao:hover{transform:translateY(-2px)}
+  .botao:active{transform:scale(.96)}
+
+  /* ===== Conteúdo do site ===== */
+  #site{display:none;position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 20px 120px}
+  body.aberto #abertura{display:none}
+  body.aberto #site{display:block;animation:surgir 1.2s ease both}
+  @keyframes surgir{from{opacity:0;transform:translateY(20px)}}
+  section{padding:48px 0}
+
+  header{text-align:center;padding:64px 0 24px}
+  header h1{font-size:clamp(2.6rem,11vw,4.5rem);overflow-wrap:anywhere}
+  .contador{display:flex;justify-content:center;gap:12px;margin:24px 0 10px}
+  .contador div{
+    background:#fff;border:1px solid var(--rosa-claro);border-radius:18px;
+    padding:14px 8px;min-width:88px;box-shadow:0 6px 18px rgba(109,31,55,.08);
+  }
+  .contador strong{display:block;font-size:2rem;color:var(--vinho);line-height:1.1}
+  .contador small{font-weight:600}
+
+  /* ===== Galeria polaroid ===== */
+  .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .polaroid{
+    background:#fff;padding:9px 9px 8px;border-radius:4px;
+    box-shadow:0 8px 20px rgba(74,36,48,.18);
+    transform:rotate(-3deg);transition:transform .35s;
+  }
+  .polaroid:nth-child(even){transform:rotate(3deg)}
+  .polaroid:nth-child(3n){transform:rotate(-1.5deg)}
+  .polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.04)}
+  .foto{
+    display:block;aspect-ratio:1;background:var(--rosa-claro);position:relative;overflow:hidden;
+  }
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .foto.vazia::after{
+    content:'♥ ' attr(data-arquivo);position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;color:var(--vinho);font-size:.85rem;
+  }
+  .foto.vazia img{display:none}
+  .legenda{display:block;font-family:var(--mao);font-size:1.25rem;line-height:1.25;padding-top:8px;text-align:center}
+
+  dialog{
+    margin:auto;border:0;border-radius:6px;background:#fff;padding:12px;
+    width:min(92vw,560px);max-height:92vh;text-align:center;color:var(--texto);
+  }
+  dialog[open]{animation:ampliar .35s ease}
+  @keyframes ampliar{from{opacity:0;transform:scale(.85)}}
+  dialog::backdrop{background:rgba(50,10,24,.85)}
+  dialog img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
+  dialog p{font-family:var(--mao);font-size:1.6rem;margin:6px 0}
+
+  /* ===== Cartinhas ===== */
+  .cartas{display:flex;flex-direction:column;gap:26px;max-width:480px;margin:0 auto}
+  .envelope{
+    display:block;width:100%;height:150px;position:relative;border-radius:10px;
+    background:var(--rosa);box-shadow:0 8px 20px rgba(109,31,55,.18);perspective:700px;
+  }
+  .envelope::before{ /* dobra de baixo */
+    content:'';position:absolute;inset:0;border-radius:10px;background:#e48da5;
+    clip-path:polygon(0 100%,50% 45%,100% 100%);
+  }
+  .aba{ /* tampa do envelope */
+    position:absolute;inset:0 0 auto 0;height:62%;background:#c85c7c;
+    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s;
+  }
+  .selo{
+    position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);
+    width:42px;height:42px;border-radius:50%;background:var(--vinho);color:var(--creme);
+    display:flex;align-items:center;justify-content:center;transition:opacity .3s;
+  }
+  .titulo-carta{
+    position:absolute;left:8px;right:8px;bottom:8px;font-family:var(--mao);
+    font-size:1.4rem;font-weight:700;color:var(--vinho);
+    background:var(--creme);border-radius:8px;padding:2px 8px;line-height:1.3;
+  }
+  .envelope[aria-expanded="true"] .aba{transform:rotateX(180deg)}
+  .envelope[aria-expanded="true"] .selo{opacity:0}
+  .papel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s ease .1s,visibility .7s}
+  .papel > div{overflow:hidden}
+  .papel p{
+    font-family:var(--mao);font-size:1.45rem;line-height:1.6;
+    background:#fffdf9;border:1px solid var(--rosa-claro);border-radius:10px;
+    margin-top:10px;padding:22px 20px;
+  }
+  .carta.aberta .papel{grid-template-rows:1fr;visibility:visible}
+  .carta{transition:padding-top .5s}
+  .carta.aberta{padding-top:80px} /* espaço para a tampa aberta não cobrir o que está acima */
+
+  /* ===== Final ===== */
+  .final{text-align:center}
+  .final p{
+    font-family:var(--mao);font-size:1.7rem;max-width:560px;margin:0 auto 30px;
+    background:rgba(255,255,255,.85);border-radius:18px;padding:26px 22px;
+  }
+
+  #musica-btn{
+    display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;
+    background:var(--vinho);color:var(--creme);border-radius:50px;padding:12px 20px;
+    font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25);
+  }
+  body.aberto #musica-btn{display:block}
+
+  .chuva{
+    position:fixed;top:-40px;z-index:4;pointer-events:none;
+    animation:cair linear forwards;
+  }
+  @keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
+
+  @media (min-width:700px){
+    .galeria{grid-template-columns:repeat(3,1fr);gap:40px 30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #fundo span,.coracao-grande{animation:none}
+  }
+</style>
+</head>
+<body class="fechado">
+
+<!-- Os "eu te amo" são criados pelo JavaScript aqui dentro -->
+<div id="fundo" aria-hidden="true"></div>
+
+<!-- ============ TELA DE ABERTURA ============ -->
+<div id="abertura">
+  <div class="coracao-grande" aria-hidden="true">♥</div>
+  <h1>Tenho uma surpresa para você</h1> <!-- TROQUE o texto se quiser -->
+  <button class="botao" id="abrir">Abrir meu presente</button>
+</div>
+
+<!-- ============ MÚSICA ============ -->
+<!-- TROQUE A MÚSICA: coloque o arquivo na mesma pasta com o nome musica.mp3 -->
+<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+<button id="musica-btn">♪ Tocar</button>
+
+<main id="site">
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header>
+    <h1>Para Maria</h1>
+    <!-- A data é trocada lá embaixo, em DATA_INICIO -->
+    <div class="contador">
+      <div><strong id="dias">--</strong><small>dias</small></div>
+      <div><strong id="horas">--</strong><small>horas</small></div>
+      <div><strong id="minutos">--</strong><small>minutos</small></div>
+    </div>
+    <p>desde a nossa primeira mensagem, em <span id="data-texto">1 de outubro de 2026</span></p>
+  </header>
+
+  <!-- ============ GALERIA ============ -->
+  <!-- FOTOS: coloque foto1.jpg a foto6.jpg na mesma pasta.
+       LEGENDAS: troque o texto dentro de class="legenda". -->
+  <section>
+    <h2>Nós dois</h2>
+    <div class="galeria">
+      <button class="polaroid"><span class="foto" data-arquivo="foto1.jpg"><img src="foto1.jpg" alt="Foto 1 de nós dois"></span><span class="legenda">Legenda 1</span></button>
+      <button class="polaroid"><span class="foto" data-arquivo="foto2.jpg"><img src="foto2.jpg" alt="Foto 2 de nós dois"></span><span class="legenda">Legenda 2</span></button>
+      <button class="polaroid"><span class="foto" data-arquivo="foto3.jpg"><img src="foto3.jpg" alt="Foto 3 de nós dois"></span><span class="legenda">Legenda 3</span></button>
+      <button class="polaroid"><span class="foto" data-arquivo="foto4.jpg"><img src="foto4.jpg" alt="Foto 4 de nós dois"></span><span class="legenda">Legenda 4</span></button>
+      <button class="polaroid"><span class="foto" data-arquivo="foto5.jpg"><img src="foto5.jpg" alt="Foto 5 de nós dois"></span><span class="legenda">Legenda 5</span></button>
+      <button class="polaroid"><span class="foto" data-arquivo="foto6.jpg"><img src="foto6.jpg" alt="Foto 6 de nós dois"></span><span class="legenda">Legenda 6</span></button>
+    </div>
+  </section>
+
+  <!-- ============ CARTINHAS ============ -->
+  <section>
+    <h2>Cartinhas para você</h2>
+    <div class="cartas">
+
+      <div class="carta">
+        <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Como tudo começou</span></button>
+        <div class="papel"><div>
+          <p>Mal sabia eu que a missa de batismo da minha priminha se tornaria tão importante para mim. Mas se tornou, porque foi naquele dia que eu percebi que estava realmente apaixonado por você.</p>
+        </div></div>
+      </div>
+
+      <div class="carta">
+        <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">O que eu mais amo em você</span></button>
+        <div class="papel"><div>
+          <p>O que eu mais amo em você é o jeito como consegue ser tão especial sem precisar fazer nenhum esforço. Amo seu sorriso, seu jeitinho, sua voz, seu olhar, suas manias e cada detalhe que faz de você quem é. Amo a forma como você me trata, como me faz rir e como até os momentos mais simples se tornam especiais ao seu lado. Não é uma coisa só que me faz te amar: são milhares de pequenos detalhes que, juntos, fazem de você a minha pessoa favorita.</p>
+        </div></div>
+      </div>
+
+      <div class="carta">
+        <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Nosso momento favorito</span></button>
+        <div class="papel"><div>
+          <p>Não sei se para você também é, mas o meu momento favorito foi aquela noite em que fomos ao parque e ficamos conversando e dando muitos beijinhos. Foi muito especial, porque me fez perceber que até em uma noite qualquer você consegue me fazer feliz, e que juntos conseguimos conversar sobre literalmente qualquer coisa.</p>
+        </div></div>
+      </div>
+
+      <div class="carta">
+        <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Para quando sentir saudade</span></button>
+        <div class="papel"><div>
+          <p>Meu amor, quando sentir saudade, lembre que tem alguém aqui que pensa em você a todo momento e que daria tudo para poder te abraçar agora. Eu queria estar pertinho, te encher de beijinhos, fazer carinho no seu cabelo e dizer, olhando nos seus olhos, o quanto eu te amo. Mesmo quando estivermos longe, meu coração vai estar sempre juntinho do seu. E nunca se esqueça: a distância pode até impedir um abraço, mas nunca vai diminuir o que eu sinto por você.</p>
+        </div></div>
+      </div>
+
+      <div class="carta">
+        <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Nosso futuro</span></button>
+        <div class="papel"><div>
+          <p>Quando penso no nosso futuro, o que eu mais quero é construir uma história linda ao seu lado, realizar nossos sonhos e crescer junto com você. Quero estar com você em cada conquista, nos momentos difíceis e em todas as fases da vida. Tento ser uma pessoa melhor todos os dias, porque você merece a minha melhor versão. Quero amadurecer, aprender com meus erros e ser alguém que te faz feliz e te passa segurança. Não sei o que o futuro nos reserva, mas tenho certeza de que é com você que quero descobrir.</p>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section class="final">
+    <h2>Uma última coisa</h2>
+    <!-- TROQUE a mensagem especial -->
+    <p>Obrigado por ser o meu lugar favorito. Se eu pudesse escolher de novo, escolheria você, todas as vezes.</p>
+    <button class="botao" id="chover">Clique aqui</button>
+  </section>
+</main>
+
+<!-- Foto ampliada -->
+<dialog id="zoom">
+  <img id="zoom-img" src="data:," alt="">
+  <p id="zoom-legenda"></p>
+  <button class="botao" id="fechar">Fechar</button>
+</dialog>
+
+<script>
+  /* ===== Data e hora da primeira mensagem =====
+     Formato: ano-mês-dia e hora */
+  const DATA_INICIO = "2026-10-01T15:45";
+
+  const $ = (s) => document.querySelector(s);
+  const sorteio = (min, max) => min + Math.random() * (max - min);
+
+  /* "eu te amo" no fundo (mude o 36 para ter mais ou menos) */
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement('span');
+    s.textContent = 'eu te amo';
+    s.style.cssText =
+      `left:${(i % 4) * 26 + sorteio(-8, 10)}%;top:${(i / 36) * 100 + sorteio(-2, 4)}%;` +
+      `font-size:${sorteio(.9, 2.3)}rem;opacity:${sorteio(.08, .26)};` +
+      `--giro:${sorteio(-18, 18)}deg;--dx:${sorteio(-30, 30)}px;` +
+      `animation-duration:${sorteio(9, 18)}s;animation-delay:-${sorteio(0, 18)}s`;
+    $('#fundo').appendChild(s);
+  }
+
+  /* Música */
+  const musica = $('#musica');
+  const botaoMusica = $('#musica-btn');
+  const tocar = () => musica.play().catch(() => {});
+  musica.onplay = () => botaoMusica.textContent = '❚❚ Pausar';
+  musica.onpause = () => botaoMusica.textContent = '♪ Tocar';
+  botaoMusica.onclick = () => musica.paused ? tocar() : musica.pause();
+
+  /* Abrir o presente */
+  $('#abrir').onclick = () => {
+    document.body.classList.replace('fechado', 'aberto');
+    window.scrollTo(0, 0);
+    tocar();
+  };
+
+  /* Contador */
+  const inicio = new Date(DATA_INICIO);
+  function contar() {
+    if (isNaN(inicio)) return;               // data ainda não preenchida
+    const min = Math.max(0, Math.floor((Date.now() - inicio) / 60000));
+    $('#dias').textContent = Math.floor(min / 1440);
+    $('#horas').textContent = Math.floor(min / 60) % 24;
+    $('#minutos').textContent = min % 60;
+    $('#data-texto').textContent = inicio.toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'});
+  }
+  contar();
+  setInterval(contar, 1000);
+
+  /* Fotos: aviso se o arquivo faltar, e ampliar ao tocar */
+  document.querySelectorAll('.polaroid').forEach((p) => {
+    const img = p.querySelector('img');
+    const falhou = () => img.parentElement.classList.add('vazia');
+    img.onerror = falhou;
+    if (img.complete && !img.naturalWidth) falhou();
+    p.onclick = () => {
+      if (img.parentElement.classList.contains('vazia')) return;
+      $('#zoom-img').src = img.src;
+      $('#zoom-img').alt = img.alt;
+      $('#zoom-legenda').textContent = p.querySelector('.legenda').textContent;
+      $('#zoom').showModal();
+    };
+  });
+  $('#zoom').onclick = () => $('#zoom').close();
+
+  /* Cartinhas */
+  document.querySelectorAll('.envelope').forEach((e) => {
+    e.onclick = () => {
+      const aberta = e.parentElement.classList.toggle('aberta');
+      e.setAttribute('aria-expanded', aberta);
+    };
+  });
+
+  /* Chuva de corações */
+  $('#chover').onclick = () => {
+    const coracoes = ['❤️', '💕', '💗', '💖', '🌹'];
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement('span');
+      c.className = 'chuva';
+      c.setAttribute('aria-hidden', 'true');
+      c.textContent = coracoes[i % coracoes.length];
+      c.style.cssText = `left:${sorteio(0, 95)}vw;font-size:${sorteio(1, 2.4)}rem;` +
+        `animation-duration:${sorteio(2.5, 5)}s;animation-delay:${sorteio(0, 2)}s`;
+      c.onanimationend = () => c.remove();
+      document.body.appendChild(c);
+    }
+  };
+</script>
+</body>
+</html>
