@@ -10,216 +10,210 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --vinho:#6d1f37;
-    --rosa:#d9728f;
-    --rosa-claro:#f6cdd6;
-    --creme:#fff7ef;
-    --texto:#4a2430;
-    --mao:'Dancing Script', cursive;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:'Nunito', system-ui, sans-serif;
-    background:linear-gradient(170deg,var(--creme),#fde6e9 55%,var(--creme));
-    background-attachment:fixed;
-    color:var(--texto);
-    line-height:1.65;
-    min-height:100vh;
-    overflow-x:hidden;
-  }
-  body.fechado{overflow:hidden}
-  h1,h2{font-family:var(--mao);color:var(--vinho);font-weight:700;line-height:1.2}
-  h2{font-size:2.3rem;text-align:center;margin-bottom:28px}
-  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  button:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
-
-  #fundo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;user-select:none}
-  #fundo span{
-    position:absolute;white-space:nowrap;font-family:var(--mao);color:var(--vinho);
-    animation:flutuar ease-in-out infinite alternate;
-  }
-  @keyframes flutuar{
-    from{transform:translate(0,0) rotate(var(--giro))}
-    to{transform:translate(var(--dx),-45px) rotate(var(--giro))}
-  }
-
-  #abertura{
-    position:relative;z-index:2;min-height:100vh;min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:30px;padding:24px;text-align:center;
-  }
-  #abertura h1{font-size:2.6rem}
-  .coracao-grande{font-size:6rem;color:var(--rosa);line-height:1;animation:pulsar 1.8s ease-in-out infinite}
-  @keyframes pulsar{50%{transform:scale(1.1)}}
-  .botao{
-    background:var(--vinho);color:var(--creme);font-weight:700;font-size:1.05rem;
-    padding:15px 34px;border-radius:50px;box-shadow:0 8px 22px rgba(109,31,55,.28);
-    transition:transform .2s;
-  }
-  .botao:hover{transform:translateY(-2px)}
-  .botao:active{transform:scale(.96)}
-
-  #site{display:none;position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 20px 120px}
-  body.aberto #abertura{display:none}
-  body.aberto #site{display:block;animation:surgir 1.2s ease both}
-  @keyframes surgir{from{opacity:0;transform:translateY(20px)}}
-  section{padding:48px 0}
-
-  header{text-align:center;padding:64px 0 24px}
-  header h1{font-size:clamp(2.6rem,11vw,4.5rem);overflow-wrap:anywhere}
-  .contador{display:flex;justify-content:center;gap:12px;margin:24px 0 10px}
-  .contador div{
-    background:#fff;border:1px solid var(--rosa-claro);border-radius:18px;
-    padding:14px 8px;min-width:88px;box-shadow:0 6px 18px rgba(109,31,55,.08);
-  }
-  .contador strong{display:block;font-size:2rem;color:var(--vinho);line-height:1.1}
-  .contador small{font-weight:600}
-
-  .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}
-  .polaroid{
-    background:#fff;padding:9px 9px 8px;border-radius:4px;
-    box-shadow:0 8px 20px rgba(74,36,48,.18);
-    transform:rotate(-3deg);transition:transform .35s;
-  }
-  .polaroid:nth-child(even){transform:rotate(3deg)}
-  .polaroid:nth-child(3n){transform:rotate(-1.5deg)}
-  .polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.04)}
-  .foto{
-    display:block;aspect-ratio:1;background:var(--rosa-claro);position:relative;overflow:hidden;
-  }
-  .foto img{width:100%;height:100%;object-fit:cover;display:block}
-  .foto.vazia::after{
-    content:'♥ ' attr(data-arquivo);position:absolute;inset:0;
-    display:flex;align-items:center;justify-content:center;color:var(--vinho);font-size:.85rem;
-  }
-  .foto.vazia img{display:none}
-  .legenda{display:block;font-family:var(--mao);font-size:1.25rem;line-height:1.25;padding-top:8px;text-align:center}
-
-  dialog{
-    margin:auto;border:0;border-radius:6px;background:#fff;padding:12px;
-    width:min(92vw,560px);max-height:92vh;text-align:center;color:var(--texto);
-  }
-  dialog[open]{animation:ampliar .35s ease}
-  @keyframes ampliar{from{opacity:0;transform:scale(.85)}}
-  dialog::backdrop{background:rgba(50,10,24,.85)}
-  dialog img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
-  dialog p{font-family:var(--mao);font-size:1.6rem;margin:6px 0}
-
-  .cartas{display:flex;flex-direction:column;gap:26px;max-width:480px;margin:0 auto}
-  .envelope{
-    display:block;width:100%;height:150px;position:relative;border-radius:10px;
-    background:var(--rosa);box-shadow:0 8px 20px rgba(109,31,55,.18);perspective:700px;
-  }
-  .envelope::before{
-    content:'';position:absolute;inset:0;border-radius:10px;background:#e48da5;
-    clip-path:polygon(0 100%,50% 45%,100% 100%);
-  }
-  .aba{
-    position:absolute;inset:0 0 auto 0;height:62%;background:#c85c7c;
-    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s;
-  }
-  .selo{
-    position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);
-    width:42px;height:42px;border-radius:50%;background:var(--vinho);color:var(--creme);
-    display:flex;align-items:center;justify-content:center;transition:opacity .3s;
-  }
-  .titulo-carta{
-    position:absolute;left:8px;right:8px;bottom:8px;font-family:var(--mao);
-    font-size:1.4rem;font-weight:700;color:var(--vinho);
-    background:var(--creme);border-radius:8px;padding:2px 8px;line-height:1.3;
-  }
-  .envelope[aria-expanded="true"] .aba{transform:rotateX(180deg)}
-  .envelope[aria-expanded="true"] .selo{opacity:0}
-  .papel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s ease .1s,visibility .7s}
-  .papel > div{overflow:hidden}
-  .papel p{
-    font-family:var(--mao);font-size:1.45rem;line-height:1.6;
-    background:#fffdf9;border:1px solid var(--rosa-claro);border-radius:10px;
-    margin-top:10px;padding:22px 20px;
-  }
-  .carta.aberta .papel{grid-template-rows:1fr;visibility:visible}
-  .carta{transition:padding-top .5s}
-  .carta.aberta{padding-top:80px}
-
-  /* Nosso futuro */
-  .sonhos-intro{
-    max-width:650px;margin:0 auto 26px;text-align:center;
-    font-family:var(--mao);font-size:1.55rem;
-  }
-  .sonhos-grid{
-    display:grid;grid-template-columns:1fr;gap:14px;max-width:720px;margin:0 auto;
-  }
-  .sonho{
-    display:flex;align-items:flex-start;gap:14px;
-    background:rgba(255,255,255,.88);border:1px solid var(--rosa-claro);
-    border-radius:16px;padding:18px 20px;
-    box-shadow:0 5px 16px rgba(109,31,55,.07);
-  }
-  .sonho-coracao{font-size:1.35rem;color:var(--rosa);line-height:1.4}
-  .sonho p{font-size:1rem;line-height:1.6}
-  .sonhos-final{
-    max-width:650px;margin:24px auto 0;text-align:center;
-    font-family:var(--mao);font-size:1.55rem;
-  }
-  .segredo-btn{
-    display:block;margin:22px auto 0;color:var(--vinho);
-    font-family:var(--mao);font-size:1.35rem;text-decoration:underline;
-    text-underline-offset:5px;padding:8px 14px;
-  }
-  .segredo-texto{
-    font-family:var(--mao);font-size:1.65rem;line-height:1.6;
-    padding:16px 12px 22px;
-  }
-  @media (min-width:700px){
-    .sonhos-grid{grid-template-columns:repeat(2,1fr)}
-  }
-
-  .final{text-align:center}
-  .final p{
-    font-family:var(--mao);font-size:1.7rem;max-width:560px;margin:0 auto 30px;
-    background:rgba(255,255,255,.85);border-radius:18px;padding:26px 22px;
-  }
-
-  #musica-btn{
-    display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;
-    background:var(--vinho);color:var(--creme);border-radius:50px;padding:12px 20px;
-    font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25);
-  }
-  body.aberto #musica-btn{display:block}
-
-  .chuva{
-    position:fixed;top:-40px;z-index:4;pointer-events:none;
-    animation:cair linear forwards;
-  }
-  @keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
-
-  @media (min-width:700px){
-    .galeria{grid-template-columns:repeat(3,1fr);gap:40px 30px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    #fundo span,.coracao-grande{animation:none}
-  }
+:root{
+  --vinho:#6d1f37;
+  --rosa:#d9728f;
+  --rosa-claro:#f6cdd6;
+  --creme:#fff7ef;
+  --texto:#4a2430;
+  --mao:'Dancing Script',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,sans-serif;
+  background:linear-gradient(170deg,var(--creme),#fde6e9 55%,var(--creme));
+  background-attachment:fixed;color:var(--texto);line-height:1.65;
+  min-height:100vh;overflow-x:hidden;
+}
+body.fechado{overflow:hidden}
+h1,h2{font-family:var(--mao);color:var(--vinho);font-weight:700;line-height:1.2}
+h2{font-size:2.3rem;text-align:center;margin-bottom:28px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+#fundo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;user-select:none}
+#fundo span{
+  position:absolute;white-space:nowrap;font-family:var(--mao);color:var(--vinho);
+  animation:flutuar ease-in-out infinite alternate;
+}
+@keyframes flutuar{
+  from{transform:translate(0,0) rotate(var(--giro))}
+  to{transform:translate(var(--dx),-45px) rotate(var(--giro))}
+}
+#abertura{
+  position:relative;z-index:2;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:30px;padding:24px;text-align:center;
+}
+#abertura h1{font-size:2.6rem}
+.coracao-grande{font-size:6rem;color:var(--rosa);line-height:1;animation:pulsar 1.8s ease-in-out infinite}
+@keyframes pulsar{50%{transform:scale(1.1)}}
+.botao{
+  background:var(--vinho);color:var(--creme);font-weight:700;font-size:1.05rem;
+  padding:15px 34px;border-radius:50px;box-shadow:0 8px 22px rgba(109,31,55,.28);
+  transition:transform .2s;
+}
+.botao:hover{transform:translateY(-2px)}
+.botao:active{transform:scale(.96)}
+#site{display:none;position:relative;z-index:1;max-width:940px;margin:0 auto;padding:0 20px 120px}
+body.aberto #abertura{display:none}
+body.aberto #site{display:block;animation:surgir 1.2s ease both}
+@keyframes surgir{from{opacity:0;transform:translateY(20px)}}
+section{padding:48px 0}
+header{text-align:center;padding:64px 0 24px}
+header h1{font-size:clamp(2.6rem,11vw,4.5rem);overflow-wrap:anywhere}
+.contador{display:flex;justify-content:center;gap:12px;margin:24px 0 10px}
+.contador div{
+  background:#fff;border:1px solid var(--rosa-claro);border-radius:18px;
+  padding:14px 8px;min-width:88px;box-shadow:0 6px 18px rgba(109,31,55,.08);
+}
+.contador strong{display:block;font-size:2rem;color:var(--vinho);line-height:1.1}
+.contador small{font-weight:600}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}
+.polaroid{
+  background:#fff;padding:9px 9px 8px;border-radius:4px;
+  box-shadow:0 8px 20px rgba(74,36,48,.18);
+  transform:rotate(-3deg);transition:transform .35s;
+}
+.polaroid:nth-child(even){transform:rotate(3deg)}
+.polaroid:nth-child(3n){transform:rotate(-1.5deg)}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.04)}
+.foto{display:block;aspect-ratio:1;background:var(--rosa-claro);position:relative;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto.vazia::after{
+  content:'♥ ' attr(data-arquivo);position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;color:var(--vinho);font-size:.85rem;
+}
+.foto.vazia img{display:none}
+.legenda{display:block;font-family:var(--mao);font-size:1.25rem;line-height:1.25;padding-top:8px;text-align:center}
+dialog{
+  margin:auto;border:0;border-radius:6px;background:#fff;padding:12px;
+  width:min(92vw,560px);max-height:92vh;text-align:center;color:var(--texto);
+}
+dialog[open]{animation:ampliar .35s ease}
+@keyframes ampliar{from{opacity:0;transform:scale(.85)}}
+dialog::backdrop{background:rgba(50,10,24,.85)}
+dialog img{max-width:100%;max-height:70vh;display:block;margin:0 auto}
+dialog p{font-family:var(--mao);font-size:1.6rem;margin:6px 0}
+.cartas{display:flex;flex-direction:column;gap:26px;max-width:480px;margin:0 auto}
+.envelope{
+  display:block;width:100%;height:150px;position:relative;border-radius:10px;
+  background:var(--rosa);box-shadow:0 8px 20px rgba(109,31,55,.18);perspective:700px;
+}
+.envelope::before{
+  content:'';position:absolute;inset:0;border-radius:10px;background:#e48da5;
+  clip-path:polygon(0 100%,50% 45%,100% 100%);
+}
+.aba{
+  position:absolute;inset:0 0 auto 0;height:62%;background:#c85c7c;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s;
+}
+.selo{
+  position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);
+  width:42px;height:42px;border-radius:50%;background:var(--vinho);color:var(--creme);
+  display:flex;align-items:center;justify-content:center;transition:opacity .3s;
+}
+.titulo-carta{
+  position:absolute;left:8px;right:8px;bottom:8px;font-family:var(--mao);
+  font-size:1.4rem;font-weight:700;color:var(--vinho);
+  background:var(--creme);border-radius:8px;padding:2px 8px;line-height:1.3;
+}
+.envelope[aria-expanded="true"] .aba{transform:rotateX(180deg)}
+.envelope[aria-expanded="true"] .selo{opacity:0}
+.papel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s ease .1s,visibility .7s}
+.papel>div{overflow:hidden}
+.papel p{
+  font-family:var(--mao);font-size:1.45rem;line-height:1.6;
+  background:#fffdf9;border:1px solid var(--rosa-claro);border-radius:10px;
+  margin-top:10px;padding:22px 20px;
+}
+.carta.aberta .papel{grid-template-rows:1fr;visibility:visible}
+.carta{transition:padding-top .5s}
+.carta.aberta{padding-top:80px}
+.sonhos-intro{
+  max-width:650px;margin:0 auto 26px;text-align:center;
+  font-family:var(--mao);font-size:1.55rem;
+}
+.sonhos-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:720px;margin:0 auto}
+.sonho{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(255,255,255,.88);border:1px solid var(--rosa-claro);
+  border-radius:16px;padding:18px 20px;box-shadow:0 5px 16px rgba(109,31,55,.07);
+}
+.sonho-coracao{font-size:1.35rem;color:var(--rosa);line-height:1.4}
+.sonho p{font-size:1rem;line-height:1.6}
+.sonhos-final{
+  max-width:650px;margin:24px auto 0;text-align:center;
+  font-family:var(--mao);font-size:1.55rem;
+}
+.seg redo-btn{}
+.segredo-btn{
+  display:block;margin:22px auto 0;color:var(--vinho);
+  font-family:var(--mao);font-size:1.35rem;text-decoration:underline;
+  text-underline-offset:5px;padding:8px 14px;
+}
+.segredo-texto{font-family:var(--mao);font-size:1.65rem;line-height:1.6;padding:16px 12px 22px}
+@media(min-width:700px){.sonhos-grid{grid-template-columns:repeat(2,1fr)}}
+.motivos-caixa{
+  max-width:620px;margin:0 auto;text-align:center;background:rgba(255,255,255,.78);
+  border:1px solid var(--rosa-claro);border-radius:22px;padding:28px 20px;
+  box-shadow:0 8px 24px rgba(109,31,55,.08);
+}
+.potinho{font-size:5rem;line-height:1.2;display:block;margin:4px auto 12px;animation:pulsar 2.4s ease-in-out infinite}
+.motivo-texto{
+  min-height:92px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mao);font-size:1.7rem;line-height:1.4;margin:14px auto;max-width:480px;
+}
+.motivo-contador{font-size:.9rem;opacity:.7;margin-bottom:14px}
+.motivo-btn{
+  background:var(--rosa);color:white;border-radius:30px;padding:12px 24px;
+  font-weight:700;box-shadow:0 5px 14px rgba(109,31,55,.15);transition:transform .2s;
+}
+.motivo-btn:hover{transform:translateY(-2px)}
+.amor-btn{
+  display:block;margin:18px auto 0;background:var(--vinho);color:var(--creme);
+  font-weight:700;padding:14px 25px;border-radius:40px;
+  box-shadow:0 7px 18px rgba(109,31,55,.2);transition:transform .2s;
+}
+.amor-btn:hover{transform:scale(1.03)}
+.resposta-amor{font-family:var(--mao);font-size:1.7rem;line-height:1.5;padding:14px 10px 22px}
+.coracao-discreto{
+  position:fixed;bottom:-30px;z-index:0;pointer-events:none;color:var(--rosa);
+  opacity:.22;animation:subir-coracao linear forwards;
+}
+@keyframes subir-coracao{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.final{text-align:center}
+.final p{
+  font-family:var(--mao);font-size:1.7rem;max-width:560px;margin:0 auto 30px;
+  background:rgba(255,255,255,.85);border-radius:18px;padding:26px 22px;
+}
+#musica-btn{
+  display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;
+  background:var(--vinho);color:var(--creme);border-radius:50px;padding:12px 20px;
+  font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+body.aberto #musica-btn{display:block}
+.chuva{position:fixed;top:-40px;z-index:4;pointer-events:none;animation:cair linear forwards}
+@keyframes cair{to{transform:translateY(110vh) rotate(360deg)}}
+@media(min-width:700px){.galeria{grid-template-columns:repeat(3,1fr);gap:40px 30px}}
+@media(prefers-reduced-motion:reduce){
+  #fundo span,.coracao-grande,.potinho,.coracao-discreto{animation:none}
+}
 </style>
 </head>
 <body class="fechado">
 
 <div id="fundo" aria-hidden="true"></div>
 
-<!-- TELA DE ABERTURA -->
 <div id="abertura">
   <div class="coracao-grande" aria-hidden="true">♥</div>
   <h1>Tenho uma surpresa para você</h1>
   <button class="botao" id="abrir">Abrir meu presente</button>
 </div>
 
-<!-- MÚSICA: coloque o arquivo musica.mp3 na mesma pasta -->
 <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
 <button id="musica-btn">♪ Tocar</button>
 
 <main id="site">
-
-  <!-- CABEÇALHO -->
   <header>
     <h1>Para Maria</h1>
     <div class="contador">
@@ -230,7 +224,6 @@
     <p>desde a nossa primeira mensagem, em <span id="data-texto">1 de outubro de 2026</span></p>
   </header>
 
-  <!-- GALERIA -->
   <section>
     <h2>Nós dois</h2>
     <div class="galeria">
@@ -243,111 +236,89 @@
     </div>
   </section>
 
-  <!-- CARTINHAS -->
   <section>
     <h2>Cartinhas para você</h2>
     <div class="cartas">
-
       <div class="carta">
         <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Como tudo começou</span></button>
         <div class="papel"><div>
           <p>Mal sabia eu que a missa de batismo da minha priminha se tornaria tão importante para mim. Mas se tornou, porque foi naquele dia que eu percebi que estava realmente apaixonado por você.</p>
         </div></div>
       </div>
-
       <div class="carta">
         <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">O que eu mais amo em você</span></button>
         <div class="papel"><div>
           <p>O que eu mais amo em você é o jeito como consegue ser tão especial sem precisar fazer nenhum esforço. Amo seu sorriso, seu jeitinho, sua voz, seu olhar, suas manias e cada detalhe que faz de você quem é. Amo a forma como você me trata, como me faz rir e como até os momentos mais simples se tornam especiais ao seu lado. Não é uma coisa só que me faz te amar: são milhares de pequenos detalhes que, juntos, fazem de você a minha pessoa favorita.</p>
         </div></div>
       </div>
-
       <div class="carta">
         <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Nosso momento favorito</span></button>
         <div class="papel"><div>
           <p>Não sei se para você também é, mas o meu momento favorito foi aquela noite em que fomos ao parque e ficamos conversando e dando muitos beijinhos. Foi muito especial, porque me fez perceber que até em uma noite qualquer você consegue me fazer feliz, e que juntos conseguimos conversar sobre literalmente qualquer coisa.</p>
         </div></div>
       </div>
-
       <div class="carta">
         <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Para quando sentir saudade</span></button>
         <div class="papel"><div>
           <p>Meu amor, quando sentir saudade, lembre que tem alguém aqui que pensa em você a todo momento e que daria tudo para poder te abraçar agora. Eu queria estar pertinho, te encher de beijinhos, fazer carinho no seu cabelo e dizer, olhando nos seus olhos, o quanto eu te amo. Mesmo quando estivermos longe, meu coração vai estar sempre juntinho do seu. E nunca se esqueça: a distância pode até impedir um abraço, mas nunca vai diminuir o que eu sinto por você.</p>
         </div></div>
       </div>
-
       <div class="carta">
         <button class="envelope" aria-expanded="false"><span class="aba"></span><span class="selo">♥</span><span class="titulo-carta">Nosso futuro</span></button>
         <div class="papel"><div>
           <p>Quando penso no nosso futuro, o que eu mais quero é construir uma história linda ao seu lado, realizar nossos sonhos e crescer junto com você. Quero estar com você em cada conquista, nos momentos difíceis e em todas as fases da vida. Tento ser uma pessoa melhor todos os dias, porque você merece a minha melhor versão. Quero amadurecer, aprender com meus erros e ser alguém que te faz feliz e te passa segurança. Não sei o que o futuro nos reserva, mas tenho certeza de que é com você que quero descobrir.</p>
         </div></div>
       </div>
-
     </div>
   </section>
 
-  <!-- NOSSOS SONHOS -->
   <section class="sonhos">
     <h2>Um futuro com você</h2>
     <p class="sonhos-intro">Existem tantos lugares para conhecer, tantas histórias para viver e tantos sonhos que eu espero realizar ao seu lado...</p>
-
     <div class="sonhos-grid">
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Conhecer o Vaticano, visitar muitos outros lugares e descobrir o mundo de mãos dadas com você, criando lembranças que vamos guardar para sempre.</p>
-      </article>
-
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Construir uma história linda, cheia de amor, companheirismo, momentos inesquecíveis e lembranças que teremos orgulho de contar.</p>
-      </article>
-
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Apoiar um ao outro todos os dias, estar presente nas conquistas e também nos momentos difíceis, sabendo que sempre teremos um ao outro.</p>
-      </article>
-
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Crescer, amadurecer e evoluir lado a lado, sem nunca deixar de cuidar do nosso amor e de tudo aquilo que nos uniu.</p>
-      </article>
-
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Realizar cada sonho que construirmos juntos e continuar escolhendo um ao outro todos os dias, independentemente do que a vida nos apresentar.</p>
-      </article>
-
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Um dia, subir ao altar da Catedral de Guarapuava, olhar nos seus olhos e diante de Deus prometer amar, respeitar e cuidar de você por toda a vida.</p>
-      </article>
-
-      <article class="sonho">
-        <span class="sonho-coracao">♥</span>
-        <p>Construir nossa família e ter nossos três filhos: nosso Benício, nosso Matteo e nossa Maria Aurora. Imaginar nossa casa cheia de amor, risadas, brincadeiras e momentos que farão tudo valer a pena.</p>
-      </article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Conhecer o Vaticano, visitar muitos outros lugares e descobrir o mundo de mãos dadas com você, criando lembranças que vamos guardar para sempre.</p></article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Construir uma história linda, cheia de amor, companheirismo, momentos inesquecíveis e lembranças que teremos orgulho de contar.</p></article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Apoiar um ao outro todos os dias, estar presente nas conquistas e também nos momentos difíceis, sabendo que sempre teremos um ao outro.</p></article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Crescer, amadurecer e evoluir lado a lado, sem nunca deixar de cuidar do nosso amor e de tudo aquilo que nos uniu.</p></article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Realizar cada sonho que construirmos juntos e continuar escolhendo um ao outro todos os dias, independentemente do que a vida nos apresentar.</p></article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Um dia, subir ao altar da Catedral de Guarapuava, olhar nos seus olhos e diante de Deus prometer amar, respeitar e cuidar de você por toda a vida.</p></article>
+      <article class="sonho"><span class="sonho-coracao">♥</span><p>Construir nossa família e ter nossos três filhos: nosso Benício, nosso Matteo e nossa Maria Aurora. Imaginar nossa casa cheia de amor, risadas, brincadeiras e momentos que farão tudo valer a pena.</p></article>
     </div>
-
     <p class="sonhos-final">Esses são alguns dos sonhos que tenho guardados no coração. Não sei quando ou como cada um vai acontecer, mas sei que, se a vida permitir, quero viver tudo isso ao seu lado.</p>
   </section>
 
-  <!-- FINAL -->
+  <section class="motivos">
+    <h2>30 motivos para amar você</h2>
+    <p class="sonhos-intro">Guardei alguns motivos dentro desse potinho. Toque nele sempre que quiser descobrir mais um...</p>
+    <div class="motivos-caixa">
+      <span class="potinho" aria-hidden="true">🏺💗</span>
+      <p class="motivo-contador" id="motivo-contador">Um potinho cheio de carinho</p>
+      <p class="motivo-texto" id="motivo-texto" aria-live="polite">Tem 30 pedacinhos do meu amor esperando por você.</p>
+      <button class="motivo-btn" id="sortear-motivo" type="button">Tirar um motivo ♥</button>
+    </div>
+  </section>
+
   <section class="final">
     <h2>Uma última coisa</h2>
     <p>Obrigado por ser o meu lugar favorito. Se eu pudesse escolher de novo, escolheria você, todas as vezes.</p>
     <button class="botao" id="chover">Clique aqui</button>
+    <button class="amor-btn" id="botao-amor" type="button">Clique aqui se você me ama ♥</button>
     <button class="segredo-btn" id="abrir-segredo" type="button">ps: tem um segredinho para você ♥</button>
   </section>
 </main>
 
-<!-- SURPRESA SECRETA -->
+<dialog id="resposta-amor">
+  <h2>Eu sabia! ♥</h2>
+  <p class="resposta-amor">Mas espero que você saiba que eu também te amo muito, minha ruivinha. Obrigado por ser minha pessoa favorita e por deixar meus dias mais felizes. Agora vem cá me dar um beijo! 💗</p>
+  <button class="botao" id="fechar-amor" type="button">Fechar</button>
+</dialog>
+
 <dialog id="segredo">
   <h2>Um segredo meu</h2>
   <p class="segredo-texto">Se eu pudesse pedir uma coisa, seria que a vida me desse a oportunidade de viver muitos capítulos ao seu lado. Quero estar presente nos seus dias bons e ruins, comemorar suas vitórias, segurar sua mão quando precisar e continuar descobrindo novos motivos para me apaixonar por você. Eu não prometo que tudo será perfeito, mas prometo me esforçar para cuidar de nós e do nosso amor. Eu te amo, minha linda. ♥</p>
   <button class="botao" id="fechar-segredo" type="button">Guardar meu segredo</button>
 </dialog>
 
-<!-- FOTO AMPLIADA -->
 <dialog id="zoom">
   <img id="zoom-img" src="data:," alt="">
   <p id="zoom-legenda"></p>
@@ -355,97 +326,146 @@
 </dialog>
 
 <script>
-  const DATA_INICIO = "2026-10-01T15:45";
+const DATA_INICIO="2026-10-01T15:45";
+const $=s=>document.querySelector(s);
+const sorteio=(min,max)=>min+Math.random()*(max-min);
 
-  const $ = (s) => document.querySelector(s);
-  const sorteio = (min, max) => min + Math.random() * (max - min);
+for(let i=0;i<36;i++){
+  const s=document.createElement('span');
+  s.textContent='eu te amo';
+  s.style.cssText=
+    `left:${(i%4)*26+sorteio(-8,10)}%;top:${(i/36)*100+sorteio(-2,4)}%;`+
+    `font-size:${sorteio(.9,2.3)}rem;opacity:${sorteio(.08,.26)};`+
+    `--giro:${sorteio(-18,18)}deg;--dx:${sorteio(-30,30)}px;`+
+    `animation-duration:${sorteio(9,18)}s;animation-delay:-${sorteio(0,18)}s`;
+  $('#fundo').appendChild(s);
+}
 
-  /* "eu te amo" no fundo */
-  for (let i = 0; i < 36; i++) {
-    const s = document.createElement('span');
-    s.textContent = 'eu te amo';
-    s.style.cssText =
-      `left:${(i % 4) * 26 + sorteio(-8, 10)}%;top:${(i / 36) * 100 + sorteio(-2, 4)}%;` +
-      `font-size:${sorteio(.9, 2.3)}rem;opacity:${sorteio(.08, .26)};` +
-      `--giro:${sorteio(-18, 18)}deg;--dx:${sorteio(-30, 30)}px;` +
-      `animation-duration:${sorteio(9, 18)}s;animation-delay:-${sorteio(0, 18)}s`;
-    $('#fundo').appendChild(s);
+const musica=$('#musica');
+const botaoMusica=$('#musica-btn');
+const tocar=()=>musica.play().catch(()=>{});
+musica.onplay=()=>botaoMusica.textContent='❚❚ Pausar';
+musica.onpause=()=>botaoMusica.textContent='♪ Tocar';
+botaoMusica.onclick=()=>musica.paused?tocar():musica.pause();
+
+$('#abrir').onclick=()=>{
+  document.body.classList.replace('fechado','aberto');
+  window.scrollTo(0,0);
+  tocar();
+};
+
+const inicio=new Date(DATA_INICIO);
+function contar(){
+  if(isNaN(inicio))return;
+  const min=Math.max(0,Math.floor((Date.now()-inicio)/60000));
+  $('#dias').textContent=Math.floor(min/1440);
+  $('#horas').textContent=Math.floor(min/60)%24;
+  $('#minutos').textContent=min%60;
+  $('#data-texto').textContent=inicio.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+}
+contar();
+setInterval(contar,1000);
+
+document.querySelectorAll('.polaroid').forEach(p=>{
+  const img=p.querySelector('img');
+  const falhou=()=>img.parentElement.classList.add('vazia');
+  img.onerror=falhou;
+  if(img.complete&&!img.naturalWidth)falhou();
+  p.onclick=()=>{
+    if(img.parentElement.classList.contains('vazia'))return;
+    $('#zoom-img').src=img.src;
+    $('#zoom-img').alt=img.alt;
+    $('#zoom-legenda').textContent=p.querySelector('.legenda').textContent;
+    $('#zoom').showModal();
+  };
+});
+$('#zoom').onclick=()=>$('#zoom').close();
+
+document.querySelectorAll('.envelope').forEach(e=>{
+  e.onclick=()=>{
+    const aberta=e.parentElement.classList.toggle('aberta');
+    e.setAttribute('aria-expanded',aberta);
+  };
+});
+
+const segredo=$('#segredo');
+$('#abrir-segredo').onclick=()=>segredo.showModal();
+$('#fechar-segredo').onclick=()=>segredo.close();
+segredo.onclick=evento=>{if(evento.target===segredo)segredo.close()};
+
+const motivos=[
+  'Seu sorriso consegue melhorar qualquer dia meu.',
+  'Seu jeitinho único de ser.',
+  'O brilho dos seus olhos.',
+  'Seu cabelo ruivo, que eu acho simplesmente lindo.',
+  'O jeito que você me olha.',
+  'Sua voz, que eu nunca canso de ouvir.',
+  'Seu abraço, que parece meu lugar favorito.',
+  'Seu carinho comigo.',
+  'A maneira como você se preocupa comigo.',
+  'Seu coração tão bonito.',
+  'Seu jeito de me fazer rir.',
+  'Até suas pequenas manias.',
+  'A paz que sinto quando estou com você.',
+  'O jeito que você me faz sentir amado.',
+  'Sua companhia, mesmo quando não estamos fazendo nada.',
+  'A forma como você fala das coisas que ama.',
+  'Sua fé e seu carinho por Deus.',
+  'Seu jeito de demonstrar amor.',
+  'A confiança que estamos construindo.',
+  'Cada lembrança que criamos juntos.',
+  'O jeito que você consegue deixar tudo mais especial.',
+  'Sua força, mesmo nos dias difíceis.',
+  'A pessoa incrível que você é.',
+  'Seu jeitinho de ser minha ruivinha.',
+  'A felicidade que sinto quando te vejo.',
+  'O privilégio de poder cuidar de você.',
+  'A vontade que tenho de ser melhor ao seu lado.',
+  'Todos os sonhos que quero realizar com você.',
+  'O futuro que imagino construindo juntos.',
+  'Simplesmente porque é você. E eu escolheria você de novo.'
+];
+let motivosDisponiveis=[...motivos];
+$('#sortear-motivo').onclick=()=>{
+  if(motivosDisponiveis.length===0)motivosDisponiveis=[...motivos];
+  const indice=Math.floor(Math.random()*motivosDisponiveis.length);
+  const [motivo]=motivosDisponiveis.splice(indice,1);
+  $('#motivo-texto').textContent=motivo;
+  $('#motivo-contador').textContent=`${30-motivosDisponiveis.length} de 30 motivos descobertos`;
+};
+
+const respostaAmor=$('#resposta-amor');
+$('#botao-amor').onclick=()=>respostaAmor.showModal();
+$('#fechar-amor').onclick=()=>respostaAmor.close();
+respostaAmor.onclick=evento=>{if(evento.target===respostaAmor)respostaAmor.close()};
+
+function criarCoracaoDiscreto(){
+  if(!document.body.classList.contains('aberto'))return;
+  const coracao=document.createElement('span');
+  coracao.className='coracao-discreto';
+  coracao.textContent='♥';
+  coracao.setAttribute('aria-hidden','true');
+  coracao.style.left=`${sorteio(3,97)}vw`;
+  coracao.style.fontSize=`${sorteio(.65,1.15)}rem`;
+  coracao.style.animationDuration=`${sorteio(9,16)}s`;
+  document.body.appendChild(coracao);
+  coracao.addEventListener('animationend',()=>coracao.remove());
+}
+setInterval(criarCoracaoDiscreto,2400);
+
+$('#chover').onclick=()=>{
+  const coracoes=['❤️','💕','💗','💖','🌹'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('span');
+    c.className='chuva';
+    c.setAttribute('aria-hidden','true');
+    c.textContent=coracoes[i%coracoes.length];
+    c.style.cssText=`left:${sorteio(0,95)}vw;font-size:${sorteio(1,2.4)}rem;`+
+      `animation-duration:${sorteio(2.5,5)}s;animation-delay:${sorteio(0,2)}s`;
+    c.onanimationend=()=>c.remove();
+    document.body.appendChild(c);
   }
-
-  /* Música */
-  const musica = $('#musica');
-  const botaoMusica = $('#musica-btn');
-  const tocar = () => musica.play().catch(() => {});
-  musica.onplay = () => botaoMusica.textContent = '❚❚ Pausar';
-  musica.onpause = () => botaoMusica.textContent = '♪ Tocar';
-  botaoMusica.onclick = () => musica.paused ? tocar() : musica.pause();
-
-  /* Abrir o presente */
-  $('#abrir').onclick = () => {
-    document.body.classList.replace('fechado', 'aberto');
-    window.scrollTo(0, 0);
-    tocar();
-  };
-
-  /* Contador */
-  const inicio = new Date(DATA_INICIO);
-  function contar() {
-    if (isNaN(inicio)) return;
-    const min = Math.max(0, Math.floor((Date.now() - inicio) / 60000));
-    $('#dias').textContent = Math.floor(min / 1440);
-    $('#horas').textContent = Math.floor(min / 60) % 24;
-    $('#minutos').textContent = min % 60;
-    $('#data-texto').textContent = inicio.toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'});
-  }
-  contar();
-  setInterval(contar, 1000);
-
-  /* Fotos */
-  document.querySelectorAll('.polaroid').forEach((p) => {
-    const img = p.querySelector('img');
-    const falhou = () => img.parentElement.classList.add('vazia');
-    img.onerror = falhou;
-    if (img.complete && !img.naturalWidth) falhou();
-    p.onclick = () => {
-      if (img.parentElement.classList.contains('vazia')) return;
-      $('#zoom-img').src = img.src;
-      $('#zoom-img').alt = img.alt;
-      $('#zoom-legenda').textContent = p.querySelector('.legenda').textContent;
-      $('#zoom').showModal();
-    };
-  });
-  $('#zoom').onclick = () => $('#zoom').close();
-
-  /* Cartinhas */
-  document.querySelectorAll('.envelope').forEach((e) => {
-    e.onclick = () => {
-      const aberta = e.parentElement.classList.toggle('aberta');
-      e.setAttribute('aria-expanded', aberta);
-    };
-  });
-
-  /* Surpresa secreta */
-  const segredo = $('#segredo');
-  $('#abrir-segredo').onclick = () => segredo.showModal();
-  $('#fechar-segredo').onclick = () => segredo.close();
-  segredo.onclick = (evento) => {
-    if (evento.target === segredo) segredo.close();
-  };
-
-  /* Chuva de corações */
-  $('#chover').onclick = () => {
-    const coracoes = ['❤️', '💕', '💗', '💖', '🌹'];
-    for (let i = 0; i < 80; i++) {
-      const c = document.createElement('span');
-      c.className = 'chuva';
-      c.setAttribute('aria-hidden', 'true');
-      c.textContent = coracoes[i % coracoes.length];
-      c.style.cssText = `left:${sorteio(0, 95)}vw;font-size:${sorteio(1, 2.4)}rem;` +
-        `animation-duration:${sorteio(2.5, 5)}s;animation-delay:${sorteio(0, 2)}s`;
-      c.onanimationend = () => c.remove();
-      document.body.appendChild(c);
-    }
-  };
+};
 </script>
 </body>
 </html>
